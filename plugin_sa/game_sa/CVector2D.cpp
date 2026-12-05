@@ -19,5 +19,5 @@ float CVector2D::Magnitude()
 
 void CVector2D::operator=(CVector2D const& right)
 {
-	((void (__thiscall *)(CVector2D *, CVector2D const&))0x43E110)(this, right);
+	x = right.x; y = right.y; /* r2: no game call */
 }

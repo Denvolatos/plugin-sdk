@@ -13,7 +13,7 @@ CRect::CRect(float x1, float y1, float x2, float y2)
 
 CRect::CRect()
 {
-	((void (__thiscall *)(CRect *))0x4041E0)(this);
+	left = 1000000.0f; top = 1000000.0f; right = -1000000.0f; bottom = -1000000.0f; /* r2: no game call */
 }
 
 bool CRect::IsFlipped()

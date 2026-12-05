@@ -1,3 +1,5 @@
+#include "PluginBase.h"
+#define SAR2(a10, r2) (plugin::GetGlobalAddress(r2)) /* newsteam r2 only */
 /*
     Plugin-SDK (Grand Theft Auto San Andreas) source file
     Authors: GTA Community. See more here
@@ -7,9 +9,9 @@
 #include "RenderWare.h"
 #include "PluginBase.h"
 
-RwGlobals *&RwEngineInstance = *(RwGlobals **)0xC97B24;
+RwGlobals *&RwEngineInstance = *(RwGlobals **)SAR2(0xC97B24, 0xD23664);
 
-RsGlobalType &RsGlobal = *(RsGlobalType *)0xC17040;
+RsGlobalType &RsGlobal = *(RsGlobalType *)SAR2(0xC17040, 0xCA3DAC);
 
 RwPluginRegistry &geometryTKList = *(RwPluginRegistry *)0x8D628C;
 
@@ -742,7 +744,7 @@ void RwRasterSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPreal
 }
 
 RwRaster* RwRasterCreate(RwInt32 width, RwInt32 height, RwInt32 depth, RwInt32 flags) {
-    return ((RwRaster*(__cdecl *)(RwInt32, RwInt32, RwInt32, RwInt32))0x7FB230)(width, height, depth, flags);
+    return ((RwRaster*(__cdecl *)(RwInt32, RwInt32, RwInt32, RwInt32))SAR2(0x7FB230, 0x82FA80))(width, height, depth, flags);
 }
 
 RwBool RwRasterDestroy(RwRaster* raster) {
@@ -830,7 +832,7 @@ RwImage* RwImageCreate(RwInt32 width, RwInt32 height, RwInt32 depth) {
 }
 
 RwBool RwImageDestroy(RwImage* image) {
-    return ((RwBool(__cdecl *)(RwImage*))0x802740)(image);
+    return ((RwBool(__cdecl *)(RwImage*))SAR2(0x802740, 0x836F90))(image);
 }
 
 RwImage* RwImageAllocatePixels(RwImage* image) {
@@ -974,7 +976,7 @@ RwBool RwTexDictionaryDestroy(RwTexDictionary* dict) {
 }
 
 RwTexture* RwTextureCreate(RwRaster* raster) {
-    return ((RwTexture*(__cdecl *)(RwRaster*))0x7F37C0)(raster);
+    return ((RwTexture*(__cdecl *)(RwRaster*))SAR2(0x7F37C0, 0x828000))(raster);
 }
 
 RwBool RwTextureDestroy(RwTexture* texture) {
@@ -1318,7 +1320,7 @@ RwImage* RwImageSetFromRaster(RwImage* image, RwRaster* raster) {
 }
 
 RwRaster* RwRasterSetFromImage(RwRaster* raster, RwImage* image) {
-    return ((RwRaster*(__cdecl *)(RwRaster*, RwImage*))0x804290)(raster, image);
+    return ((RwRaster*(__cdecl *)(RwRaster*, RwImage*))SAR2(0x804290, 0x838AE0))(raster, image);
 }
 
 RwRaster* RwRasterRead(const RwChar* filename) {
@@ -1330,7 +1332,7 @@ RwRaster* RwRasterReadMaskedRaster(const RwChar* filename, const RwChar* masknam
 }
 
 RwImage* RwImageFindRasterFormat(RwImage* ipImage, RwInt32 nRasterType, RwInt32* npWidth, RwInt32* npHeight, RwInt32* npDepth, RwInt32* npFormat) {
-    return ((RwImage*(__cdecl *)(RwImage*, RwInt32, RwInt32*, RwInt32*, RwInt32*, RwInt32*))0x8042C0)(ipImage, nRasterType, npWidth, npHeight, npDepth, npFormat);
+    return ((RwImage*(__cdecl *)(RwImage*, RwInt32, RwInt32*, RwInt32*, RwInt32*, RwInt32*))SAR2(0x8042C0, 0x838B10))(ipImage, nRasterType, npWidth, npHeight, npDepth, npFormat);
 }
 
 RwFrame* RwFrameForAllObjects(RwFrame* frame, RwObjectCallBack callBack, void* data) {
@@ -3482,7 +3484,7 @@ RwImage* RtPNGImageWrite(RwImage* image, const RwChar* imageName) {
 }
 
 RwImage* RtPNGImageRead(const RwChar* imageName) {
-    return ((RwImage*(__cdecl *)(const RwChar*))0x7CF9B0)(imageName);
+    return ((RwImage*(__cdecl *)(const RwChar*))SAR2(0x7CF9B0, 0x8041C0))(imageName);
 }
 
 

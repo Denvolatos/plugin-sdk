@@ -1,3 +1,5 @@
+#include "PluginBase.h"
+#define SAR2(a10, r2) (plugin::GetGlobalAddress(r2)) /* newsteam r2 only */
 /*
     Plugin-SDK (Grand Theft Auto San Andreas) source file
     Authors: GTA Community. See more here
@@ -54,7 +56,7 @@ void CSprite2d::SetAddressing(RwTextureAddressMode modeUV)
 // sets sprite texture as current for device rendering
 void CSprite2d::SetRenderState()
 {
-	((void (__thiscall *)(CSprite2d *))0x727B30)(this);
+	((void (__thiscall *)(CSprite2d *))SAR2(0x727B30, 0x757660))(this);
 }
 
 // draw this sprite
@@ -65,7 +67,7 @@ void CSprite2d::Draw(float x, float y, float width, float height, CRGBA  const& 
 
 void CSprite2d::Draw(CRect  const& posn, CRGBA  const& color)
 {
-	((void (__thiscall *)(CSprite2d *, CRect  const&, CRGBA  const&))0x728350)(this, posn, color);
+	((void (__thiscall *)(CSprite2d *, CRect  const&, CRGBA  const&))SAR2(0x728350, 0x757EE0))(this, posn, color);
 }
 
 void CSprite2d::DrawWithBilinearOffset(CRect  const& posn, CRGBA  const& color)
@@ -111,7 +113,7 @@ bool CSprite2d::IsVertexBufferFull()
 
 void CSprite2d::RenderVertexBuffer()
 {
-	((void (__cdecl *)())0x7273D0)();
+	((void (__cdecl *)())SAR2(0x7273D0, 0x756B20))();
 }
 
 // different kinds of vertices' defining
@@ -200,7 +202,7 @@ void CSprite2d::OffsetTexCoordForBilinearFiltering(float width, float height)
 // add vertices to buffer
 void CSprite2d::AddToBuffer(CRect  const& posn, CRGBA  const& color, float u1, float v1, float u2, float v2, float u3, float v3, float u4, float v4)
 {
-	((void (__cdecl *)(CRect  const&, CRGBA  const&, float, float, float, float, float, float, float, float))0x728200)(posn, color, u1, v1, u2, v2, u3, v3, u4, v4);
+	((void (__cdecl *)(CRect  const&, CRGBA  const&, float, float, float, float, float, float, float, float))SAR2(0x728200, 0x757D90))(posn, color, u1, v1, u2, v2, u3, v3, u4, v4);
 }
 
 // non-textured polygon

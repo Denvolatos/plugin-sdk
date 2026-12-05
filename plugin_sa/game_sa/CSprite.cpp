@@ -1,3 +1,5 @@
+#include "PluginBase.h"
+#define SAR2(a10, r2) (plugin::GetGlobalAddress(r2)) /* newsteam r2 only */
 /*
     Plugin-SDK (Grand Theft Auto San Andreas) source file
     Authors: GTA Community. See more here
@@ -12,7 +14,7 @@ void CSprite::InitSpriteBuffer() {
 }
 
 void CSprite::FlushSpriteBuffer() {
-	plugin::Call<0x70CF20>();
+	plugin::CallDynGlobal<>(SAR2(0x70CF20, 0x753AE0));
 }
 
 void CSprite::RenderBufferedOneXLUSprite_Rotate_Aspect(float x, float y, float z, float w, float h, uint8_t r, uint8_t g, uint8_t b, int16_t intens, float recipz, float rotation, uint8_t a)

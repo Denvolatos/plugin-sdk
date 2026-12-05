@@ -1,3 +1,5 @@
+#include "PluginBase.h"
+#define SAR2(a10, r2) (plugin::GetGlobalAddress(r2)) /* newsteam r2 only */
 /*
     Plugin-SDK (Grand Theft Auto San Andreas) source file
     Authors: GTA Community. See more here
@@ -19,7 +21,7 @@
 #define FUNC_CMessages__ClearPreviousBriefArray 0x69DE70
 #define FUNC_CMessages__InsertNumberInString 0x69DE90
 #define FUNC_CMessages__InsertStringInString 0x69E040
-#define FUNC_CMessages__InsertPlayerControlKeysInString 0x69E160
+#define FUNC_CMessages__InsertPlayerControlKeysInString SAR2(0x69E160, 0x6CBC50)
 #define FUNC_CMessages__AddMessageWithNumber 0x69E360
 #define FUNC_CMessages__AddMessageJumpQWithNumber 0x69E4E0
 #define FUNC_CMessages__AddBigMessageWithNumber 0x69E5F0

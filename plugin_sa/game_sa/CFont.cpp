@@ -1,3 +1,5 @@
+#include "PluginBase.h"
+#define SAR2(a10, r2) (plugin::GetGlobalAddress(r2)) /* newsteam r2 only */
 /*
     Plugin-SDK (Grand Theft Auto San Andreas) source file
     Authors: GTA Community. See more here
@@ -6,34 +8,34 @@
 */
 #include "CFont.h"
 
-CSprite2d *CFont::Sprite = (CSprite2d *)0xC71AD0;
+CSprite2d *CFont::Sprite = (CSprite2d *)SAR2(0xC71AD0, 0xCD20A8);
 CSprite2d *CFont::ButtonSprite = (CSprite2d *)0xC71AD8;
-unsigned char& CFont::m_nExtraFontSymbolId = *(unsigned char *)0xC71A54;
-bool& CFont::m_bNewLine = *(bool *)0xC71A55;
-CRGBA *CFont::m_Color = (CRGBA *)0xC71A60;
-CVector2D *CFont::m_Scale = (CVector2D *)0xC71A64;
+unsigned char& CFont::m_nExtraFontSymbolId = *(unsigned char *)SAR2(0xC71A54, 0xCD1C54);
+bool& CFont::m_bNewLine = *(bool *)SAR2(0xC71A55, 0xCD1C55);
+CRGBA *CFont::m_Color = (CRGBA *)SAR2(0xC71A60, 0xCD2038);
+CVector2D *CFont::m_Scale = (CVector2D *)SAR2(0xC71A64, 0xCD203C);
 float& CFont::m_fSlant = *(float *)0xC71A6C;
 CVector2D *CFont::m_fSlantRefPoint = (CVector2D *)0xC71A70;
-bool& CFont::m_bFontJustify = *(bool *)0xC71A78;
-bool& CFont::m_bFontCentreAlign = *(bool *)0xC71A79;
-bool& CFont::m_bFontRightAlign = *(bool *)0xC71A7A;
+bool& CFont::m_bFontJustify = *(bool *)SAR2(0xC71A78, 0xCD2050);
+bool& CFont::m_bFontCentreAlign = *(bool *)SAR2(0xC71A79, 0xCD2051);
+bool& CFont::m_bFontRightAlign = *(bool *)SAR2(0xC71A7A, 0xCD2052);
 bool& CFont::m_bFontBackground = *(bool *)0xC71A7B;
 bool& CFont::m_bEnlargeBackgroundBox = *(bool *)0xC71A7C;
-bool& CFont::m_bFontPropOn = *(bool *)0xC71A7D;
+bool& CFont::m_bFontPropOn = *(bool *)SAR2(0xC71A7D, 0xCD2055);
 bool& CFont::m_bFontIsBlip = *(bool *)0xC71A7E;
-unsigned int CFont::m_dwFontAlpha = *(unsigned int *)0xC71A80;
+unsigned int CFont::m_dwFontAlpha = 0; /* r2: avoid reading 1.0 address at load time */
 CRGBA *CFont::m_FontBackgroundColor = (CRGBA *)0xC71A84;
-float& CFont::m_fWrapx = *(float *)0xC71A88;
-float& CFont::m_fFontCentreSize = *(float *)0xC71A8C;
-float& CFont::m_fRightJustifyWrap = *(float *)0xC71A90;
-unsigned char& CFont::m_FontTextureId = *(unsigned char *)0xC71A94;
-unsigned char& CFont::m_FontStyle = *(unsigned char *)0xC71A95;
+float& CFont::m_fWrapx = *(float *)SAR2(0xC71A88, 0xCD2060);
+float& CFont::m_fFontCentreSize = *(float *)SAR2(0xC71A8C, 0xCD2064);
+float& CFont::m_fRightJustifyWrap = *(float *)SAR2(0xC71A90, 0xCD2068);
+unsigned char& CFont::m_FontTextureId = *(unsigned char *)SAR2(0xC71A94, 0xCD206C);
+unsigned char& CFont::m_FontStyle = *(unsigned char *)SAR2(0xC71A95, 0xCD206D);
 unsigned char& CFont::m_nFontShadow = *(unsigned char *)0xC71A96;
 CRGBA *CFont::m_FontDropColor = (CRGBA *)0xC71A97;
-unsigned char& CFont::m_nFontOutlineSize = *(unsigned char *)0xC71A9B;
+unsigned char& CFont::m_nFontOutlineSize = *(unsigned char *)SAR2(0xC71A9B, 0xCD2073);
 unsigned char& CFont::m_nFontOutline = *(unsigned char *)0xC71A9C;
 
-tFontData *gFontData = (tFontData *)0xC718B0;
+tFontData *gFontData = (tFontData *)SAR2(0xC718B0, 0xCD1E58);
 
 void CFont::Initialise()
 {
@@ -77,7 +79,7 @@ void CFont::SetSlant(float value)
 
 void CFont::SetColor(CRGBA color)
 {
-	((void (__cdecl *)(CRGBA))0x719430)(color);
+	((void (__cdecl *)(CRGBA))SAR2(0x719430, 0x736CA0))(color);
 }
 
 void CFont::SetFontStyle(short style)

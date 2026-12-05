@@ -1,3 +1,5 @@
+#include "PluginBase.h"
+#define SAR2(a10, r2) (plugin::GetGlobalAddress(r2)) /* newsteam r2 only */
 /*
 Plugin-SDK (Grand Theft Auto San Andreas) source file
 Authors: GTA Community. See more here
@@ -68,7 +70,7 @@ PLUGIN_VARIABLE unsigned short &CTheScripts::MessageWidth = *reinterpret_cast<un
 PLUGIN_VARIABLE unsigned short &CTheScripts::MessageCentre = *reinterpret_cast<unsigned short *>(GLOBAL_ADDRESS_BY_VERSION(0xA44B64, 0, 0, 0, 0, 0));
 PLUGIN_VARIABLE bool &CTheScripts::bUseMessageFormatting = *reinterpret_cast<bool *>(GLOBAL_ADDRESS_BY_VERSION(0xA44B66, 0, 0, 0, 0, 0));
 PLUGIN_VARIABLE bool &CTheScripts::UseTextCommands = *reinterpret_cast<bool *>(GLOBAL_ADDRESS_BY_VERSION(0xA44B67, 0, 0, 0, 0, 0));
-PLUGIN_VARIABLE unsigned short &CTheScripts::NumberOfIntroTextLinesThisFrame = *reinterpret_cast<unsigned short *>(GLOBAL_ADDRESS_BY_VERSION(0xA44B68, 0, 0, 0, 0, 0));
+PLUGIN_VARIABLE unsigned short &CTheScripts::NumberOfIntroTextLinesThisFrame = *reinterpret_cast<unsigned short *>(SAR2(0xA44B68, 0xABC4D8));
 PLUGIN_VARIABLE unsigned short &CTheScripts::NumberOfUsedObjects = *reinterpret_cast<unsigned short *>(GLOBAL_ADDRESS_BY_VERSION(0xA44B6C, 0, 0, 0, 0, 0));
 PLUGIN_VARIABLE tUsedObject *CTheScripts::UsedObjectArray = reinterpret_cast<tUsedObject *>(GLOBAL_ADDRESS_BY_VERSION(0xA44B70, 0, 0, 0, 0, 0));
 PLUGIN_VARIABLE int &CTheScripts::LastRandomPedId = *reinterpret_cast<int *>(GLOBAL_ADDRESS_BY_VERSION(0xA476A4, 0, 0, 0, 0, 0));
@@ -89,7 +91,7 @@ PLUGIN_VARIABLE CMissionCleanup &CTheScripts::MissionCleanUp = *reinterpret_cast
 PLUGIN_VARIABLE CStuckCarCheck &CTheScripts::StuckCars = *reinterpret_cast<CStuckCarCheck *>(GLOBAL_ADDRESS_BY_VERSION(0xA90AB0, 0, 0, 0, 0, 0));
 PLUGIN_VARIABLE CScriptsForBrains &CTheScripts::ScriptsForBrains = *reinterpret_cast<CScriptsForBrains *>(GLOBAL_ADDRESS_BY_VERSION(0xA90CF0, 0, 0, 0, 0, 0));
 PLUGIN_VARIABLE tScriptSphere *CTheScripts::ScriptSphereArray = reinterpret_cast<tScriptSphere *>(GLOBAL_ADDRESS_BY_VERSION(0xA91268, 0, 0, 0, 0, 0));
-PLUGIN_VARIABLE tScriptText *CTheScripts::IntroTextLines = reinterpret_cast<tScriptText *>(GLOBAL_ADDRESS_BY_VERSION(0xA913E8, 0, 0, 0, 0, 0));
+PLUGIN_VARIABLE tScriptText *CTheScripts::IntroTextLines = reinterpret_cast<tScriptText *>(SAR2(0xA913E8, 0xB08D40));
 PLUGIN_VARIABLE tScriptRectangle *CTheScripts::IntroRectangles = reinterpret_cast<tScriptRectangle *>(GLOBAL_ADDRESS_BY_VERSION(0xA92D68, 0, 0, 0, 0, 0));
 PLUGIN_VARIABLE CSprite2d *CTheScripts::ScriptSprites = reinterpret_cast<CSprite2d *>(GLOBAL_ADDRESS_BY_VERSION(0xA94B68, 0, 0, 0, 0, 0));
 PLUGIN_VARIABLE tScriptSearchlight *CTheScripts::ScriptSearchLightArray = reinterpret_cast<tScriptSearchlight *>(GLOBAL_ADDRESS_BY_VERSION(0xA94D68, 0, 0, 0, 0, 0));
