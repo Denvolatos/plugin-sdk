@@ -1,3 +1,5 @@
+#include "PluginBase.h"
+#define VCADDR(a10, steam) (plugin::by_version_dyn((a10), 0 /*1.1 unsupported*/, (steam)))
 /*
     Plugin-SDK (Grand Theft Auto Vice City) source file
     Authors: GTA Community. See more here
@@ -24,7 +26,7 @@ void CSprite2d::DrawRect(CRect const& rect, CRGBA const& color1, CRGBA const& co
 
 // Converted from cdecl void CSprite2d::DrawRect(CRect const&rect,CRGBA const&color) 0x577B00
 void CSprite2d::DrawRect(CRect const& rect, CRGBA const& color) {
-    ((void(__cdecl *)(CRect const&, CRGBA const&))0x577B00)(rect, color);
+    ((void(__cdecl *)(CRect const&, CRGBA const&))VCADDR(0x577B00, 0x5779F0))(rect, color);
 }
 
 // Converted from thiscall void CSprite2d::SetRenderState(void) 0x577B90
@@ -94,12 +96,12 @@ void CSprite2d::Draw(float x, float y, float w, float h, CRGBA const& color) {
 
 // Converted from cdecl void CSprite2d::RenderVertexBuffer(void) 0x5787E0
 void CSprite2d::RenderVertexBuffer() {
-    ((void(__cdecl *)())0x5787E0)();
+    ((void(__cdecl *)())VCADDR(0x5787E0, 0x5786D0))();
 }
 
 // Converted from cdecl void CSprite2d::AddToBuffer(CRect const&rect,CRGBA const&color,float u1,float v1,float u2,float v2,float u3,float v3,float u4,float v4) 0x578830
 void CSprite2d::AddToBuffer(CRect const& rect, CRGBA const& color, float u1, float v1, float u2, float v2, float u3, float v3, float u4, float v4) {
-    ((void(__cdecl *)(CRect const&, CRGBA const&, float, float, float, float, float, float, float, float))0x578830)(rect, color, u1, v1, u2, v2, u3, v3, u4, v4);
+    ((void(__cdecl *)(CRect const&, CRGBA const&, float, float, float, float, float, float, float, float))VCADDR(0x578830, 0x578720))(rect, color, u1, v1, u2, v2, u3, v3, u4, v4);
 }
 
 // Converted from cdecl void CSprite2d::InitPerFrame(void) 0x578930
@@ -114,7 +116,7 @@ void CSprite2d::SetAddressing(RwTextureAddressMode addressing) {
 
 // Converted from thiscall void CSprite2d::SetTexture(char *name,char *maskName) 0x5789B0
 void CSprite2d::SetTexture(char* name, char* maskName) {
-    ((void(__thiscall *)(CSprite2d*, char*, char*))0x5789B0)(this, name, maskName);
+    ((void(__thiscall *)(CSprite2d*, char*, char*))VCADDR(0x5789B0, 0x5788A0))(this, name, maskName);
 }
 
 // Converted from thiscall void CSprite2d::SetTexture(char *name) 0x5789E0
@@ -129,15 +131,15 @@ void CSprite2d::SetRecipNearClip() {
 
 // Converted from thiscall void CSprite2d::Delete(void) 0x578A20
 void CSprite2d::Delete() {
-    ((void(__thiscall *)(CSprite2d*))0x578A20)(this);
+    ((void(__thiscall *)(CSprite2d*))VCADDR(0x578A20, 0x578910))(this);
 }
 
 // Converted from thiscall void CSprite2d::~CSprite2d() 0x578A40
 CSprite2d::~CSprite2d() {
-    ((void(__thiscall *)(CSprite2d*))0x578A40)(this);
+    ((void(__thiscall *)(CSprite2d*))VCADDR(0x578A40, 0x578930))(this);
 }
 
 // Converted from thiscall void CSprite2d::CSprite2d(void) 0x578A60
 CSprite2d::CSprite2d() {
-    ((void(__thiscall *)(CSprite2d*))0x578A60)(this);
+    ((void(__thiscall *)(CSprite2d*))VCADDR(0x578A60, 0x578950))(this);
 }

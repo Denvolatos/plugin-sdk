@@ -1,3 +1,5 @@
+#include "PluginBase.h"
+#define VCADDR(a10, steam) (plugin::by_version_dyn((a10), 0 /*1.1 unsupported*/, (steam)))
 /*
     Plugin-SDK (Grand Theft Auto Vice City) source file
     Authors: GTA Community. See more here
@@ -8,7 +10,7 @@
 
 RwGlobals *&RwEngineInstance = *(RwGlobals **)0x7870C0;
 
-RsGlobalType &RsGlobal = *(RsGlobalType *)0x9B48D8;
+RsGlobalType &RsGlobal = *(RsGlobalType *)VCADDR(0x9B48D8, 0x9B38E0);
 
 /* rwplcore.h */
 
@@ -205,7 +207,7 @@ RwBool RwRenderStateGet(RwRenderState state, void* value) {
 }
 
 RwBool RwRenderStateSet(RwRenderState state, void* value) {
-    return ((RwBool(__cdecl *)(RwRenderState, void*))0x649BA0)(state, value);
+    return ((RwBool(__cdecl *)(RwRenderState, void*))VCADDR(0x649BA0, 0x648B50))(state, value);
 }
 
 RwBool RwIm2DRenderLine(RwIm2DVertex* vertices, RwInt32 numVertices, RwInt32 vert1, RwInt32 vert2) {
